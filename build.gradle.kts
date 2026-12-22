@@ -12,7 +12,7 @@ plugins {
 }
 
 allprojects {
-    properties["DeployVersion"]?.let { version = it }
+    findProperty("DeployVersion")?.let { version = it }
     repositories {
         mavenCentral()
     }

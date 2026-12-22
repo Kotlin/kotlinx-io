@@ -74,12 +74,12 @@ fun RepositoryHandler.configureMavenPublication(project: Project) {
     }
 }
 
-fun Project.configureEmptyJavadocArtifact(): Jar {
-    val javadocJar by project.tasks.creating(Jar::class) {
+fun Project.configureEmptyJavadocArtifact(): TaskProvider<Jar> {
+    return project.tasks.register("javadocJar", Jar::class) {
+        description = "Create empty Javadoc artifact"
         archiveClassifier = "javadoc"
         // contents are deliberately left empty
     }
-    return javadocJar
 }
 
 fun signPublicationIfKeyPresent(project: Project, publication: MavenPublication) {

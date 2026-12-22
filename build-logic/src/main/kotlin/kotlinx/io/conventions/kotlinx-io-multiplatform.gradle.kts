@@ -122,7 +122,7 @@ kotlin {
     }
 
     tasks {
-        val jvmJar by existing(Jar::class) {
+        withType(Jar::class) {
             manifest {
                 attributes(
                     "Multi-Release" to true,

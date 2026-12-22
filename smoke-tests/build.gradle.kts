@@ -34,7 +34,8 @@ repositories {
 tasks {
     val kotlinVersion: String = libs.versions.kotlin.get()
 
-    val verifyMavenProjects by registering(Exec::class) {
+    val verifyMavenProjects = register("verifyMavenProjects", Exec::class) {
+        description = "Verify building maven projects depending on kotlinx-io"
         workingDir = projectDir.resolve("src").resolve("test").resolve("resources").resolve("maven-projects")
         executable = workingDir.resolve(getMavenWrapperName()).absolutePath
         args = buildList {
@@ -53,13 +54,15 @@ tasks {
 
         }
     }
-    val cleanMavenProjects by registering(Exec::class) {
+    val cleanMavenProjects = register("cleanMavenProjects", Exec::class) {
+        description = "Clean maven projects"
         workingDir = projectDir.resolve("src").resolve("test").resolve("resources").resolve("maven-projects")
         executable = workingDir.resolve(getMavenWrapperName()).absolutePath
         args = listOf("-DKOTLIN_VERSION=$kotlinVersion", "-DKOTLINX_IO_VERSION=$kotlinxIoVersion", "clean")
     }
 
-    val verifyGradleProjects = create("verifyGradleProjects", Test::class) {
+    val verifyGradleProjects = register("verifyGradleProjects", Test::class) {
+        description = "Verify building gradle projects depending on kotlinx-io"
         useJUnit()
         if (useLocalBuild) {
             dependsOn(project(":kotlinx-io-core").tasks.named("publishToMavenLocal"))
@@ -74,7 +77,8 @@ tasks {
         systemProperty("kotlinVersion", kotlinVersion)
     }
 
-    create("smokeTest") {
+    register("smokeTest") {
+        description = "Run smoke tests"
         dependsOn(verifyMavenProjects)
         dependsOn(verifyGradleProjects)
     }

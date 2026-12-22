@@ -34,9 +34,9 @@ kotlin {
     }
 }
 
-val nativeBenchmarksEnabled: String by project.parent!!
+val nativeBenchmarksEnabled = project.findProperty("nativeBenchmarksEnabled")?.toString()?.toBoolean() ?: false
 
-if (nativeBenchmarksEnabled.toBoolean()) {
+if (nativeBenchmarksEnabled) {
     kotlin {
         // TODO: consider supporting non-host native targets.
         if (HostManager.host === KonanTarget.MACOS_X64) macosX64("native")
@@ -58,7 +58,7 @@ benchmark {
             this as JvmBenchmarkTarget
             jmhVersion = libs.versions.jmh.get()
         }
-        if (nativeBenchmarksEnabled.toBoolean()) {
+        if (nativeBenchmarksEnabled) {
             register("native")
         }
     }
