@@ -6,7 +6,9 @@
 import ru.vyarus.gradle.plugin.animalsniffer.AnimalSnifferExtension
 
 pluginManager.withPlugin("org.gradle.java-base") {
-    apply(plugin = "ru.vyarus.animalsniffer")
+    plugins {
+        id("ru.vyarus.animalsniffer")
+    }
 
     configure<AnimalSnifferExtension> {
         defaultTargets = setOf("jvmMain")

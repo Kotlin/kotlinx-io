@@ -18,7 +18,6 @@ plugins {
 }
 
 kotlin {
-    @OptIn(ExperimentalKotlinGradlePluginApi::class)
     compilerOptions {
         allWarningsAsErrors = true
         freeCompilerArgs.add("-Xexpect-actual-classes")
@@ -149,7 +148,7 @@ powerAssert {
         "assertContains",
         "assertContentEquals",
         "expect"
-    ).map { "kotlin.test.$it"}
+    ).map { "kotlin.test.$it" }
 
     functions.addAll(kotlinTestFunctions)
 }
@@ -175,16 +174,14 @@ private fun KotlinMultiplatformExtension.nativeTargets() {
     iosArm64()
     iosSimulatorArm64()
 
-    tvosX64()
     tvosArm64()
     tvosSimulatorArm64()
 
-    watchosArm32()
     watchosArm64()
-    watchosX64()
     watchosSimulatorArm64()
     watchosDeviceArm64()
 
+    @Suppress("DEPRECATION", "DEPRECATION_ERROR")
     if (configureAllTargets) {
         androidNativeArm32()
         androidNativeArm64()
@@ -199,7 +196,6 @@ private fun KotlinMultiplatformExtension.nativeTargets() {
         linuxArm32Hfp()
     }
 
-    macosX64()
     macosArm64()
 
     mingwX64()
