@@ -19,6 +19,7 @@ Some examples of trivial cases:
 ## Reporting issues
 
 Please use [GitHub issues](https://github.com/Kotlin/kotlinx-io/issues) for filing feature requests and bug reports.
+Check the [security policy](SECURITY.md) if you found a security vulnerability.
 
 Questions about usage and general inquiries are better suited for the [Discussions](https://github.com/Kotlin/kotlinx-io/discussions), StackOverflow, or the [#io](https://slack-chats.kotlinlang.org/c/io) channel in KotlinLang Slack.
 
