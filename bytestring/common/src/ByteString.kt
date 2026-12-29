@@ -22,6 +22,7 @@
 package kotlinx.io.bytestring
 
 import kotlin.js.JsName
+import kotlin.jvm.JvmSynthetic
 import kotlin.math.max
 import kotlin.math.min
 
@@ -32,6 +33,7 @@ import kotlin.math.min
  *
  * @sample kotlinx.io.bytestring.samples.ByteStringSamples.constructionFromBytesSample
  */
+@JvmSynthetic
 public fun ByteString(vararg bytes: Byte): ByteString = if (bytes.isEmpty()) {
     ByteString.EMPTY
 } else {
@@ -49,6 +51,7 @@ public fun ByteString(vararg bytes: Byte): ByteString = if (bytes.isEmpty()) {
  * @sample kotlinx.io.bytestring.samples.ByteStringSamples.constructionFromUBytesSample
  */
 @OptIn(ExperimentalUnsignedTypes::class)
+@JvmSynthetic
 public fun ByteString(vararg bytes: UByte): ByteString = if (bytes.isEmpty()) {
     ByteString.EMPTY
 } else {
