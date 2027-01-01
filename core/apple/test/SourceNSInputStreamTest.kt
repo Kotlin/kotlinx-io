@@ -107,6 +107,22 @@ class SourceNSInputStreamTest {
     }
 
     @Test
+    fun nsInputStreamHasBytesAvailableAfterEof() {
+        val input = Buffer().asNSInputStream()
+        input.open()
+        try {
+            val bytesRead = ByteArray(1).usePinned { bytes ->
+                input.read(bytes.addressOf(0).reinterpret<uint8_tVar>(), 1u)
+            }
+            assertEquals(0, bytesRead)
+            assertEquals(NSStreamStatusAtEnd, input.streamStatus)
+            assertFalse(input.hasBytesAvailable())
+        } finally {
+            input.close()
+        }
+    }
+
+    @Test
     fun nsInputStreamClose() {
         val buffer = Buffer()
         buffer.writeString("abc")
